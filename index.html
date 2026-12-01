@@ -510,7 +510,7 @@
       });
 
       [].slice.call(items).forEach((item, index) => {
-        item.addEventListener("click", (e) => {
+        item.parentElement.addEventListener("click", (e) => {
           if (item && originalContent[index] !== undefined) {
             const oldContent = originalContent[index];
             item.innerHTML = oldContent;
