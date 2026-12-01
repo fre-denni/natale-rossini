@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Natale 2026 a casa rossina, varese" />
+    <title>🎄 Bienvenue</title>
+    <script src="https://unpkg.com/cursor-effects@latest/dist/browser.js"></script>
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      *:not(dialog) {
+        margin: 0;
+      }
+
+      @font-face {
+        font-family: "Avara";
+        font-style: italic;
+        src: url("/assets/Avara-Italic.woff") format("woff");
+      }
+
+      body {
+        --white: hsl(0deg 0% 100%);
+        color: #1e42f7;
+        font-family: Arial, Helvetica, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        overflow-y: scroll;
+        overflow-x: hidden;
+        width: 100%;
+        font-size: 14px;
+        line-height: 1.5;
+        display: inline-grid;
+        padding: 1.25rem;
+        row-gap: 1.875rem;
+        grid-template-rows: repeat(3, fit-content(100%));
+        grid-template-columns: repeat(8, minmax(0, 1fr));
+        background: var(--white);
+      }
+
+      img,
+      picture,
+      video,
+      canvas,
+      svg {
+        display: block;
+        max-width: 100%;
+      }
+
+      input,
+      button,
+      textarea,
+      select {
+        font: inherit;
+      }
+
+      p,
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        overflow-wrap: break-word;
+      }
+
+      p {
+        text-wrap: pretty;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        text-wrap: pretty;
+      }
+
+      /* marquee */
+      .marquee {
+        --gap: 0.5rem;
+        position: relative;
+        display: flex;
+        user-select: none;
+        gap: var(--gap);
+      }
+
+      .marquee ul {
+        flex-shrink: 0;
+        display: flex;
+        justify-content: space-around;
+        gap: var(--gap);
+        min-width: 100%;
+        animation: scroll 20s linear infinite;
+        list-style: none;
+      }
+
+      @keyframes scroll {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(calc(-100% - var(--gap)));
+        }
+      }
+
+      /* header */
+      header {
+        display: flex;
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        grid-row: 1 / span 1;
+        grid-column: 1 / span 8;
+      }
+
+      .text {
+        display: flex;
+        flex-direction: column;
+        text-align: center;
+        align-items: center;
+        gap: 0.4rem;
+        align-self: stretch;
+        font-size: 14px;
+      }
+
+      .invite {
+        margin-top: 1rem;
+        display: flex;
+        width: 21.875rem;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 1.25rem;
+        font-family: "Avara", "Times New Roman", serif;
+        font-style: italic;
+      }
+
+      /* grid */
+      main {
+        display: grid;
+        padding: 1.875rem;
+        row-gap: 1.875rem;
+        column-gap: 30px;
+        min-height: 60rem;
+        align-self: start;
+        grid-template-rows: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        grid-auto-flow: row;
+        justify-self: stretch;
+        grid-row: 2 / span 1;
+        grid-column: 1 / span 8;
+      }
+
+      .frame {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        align-self: stretch;
+        grid-row: span 1;
+        grid-column: span 1;
+        justify-self: stretch;
+        font-family: "Avara", "Times New Roman", serif;
+        font-style: italic;
+      }
+
+      .door {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        flex: 1 0 0;
+        align-self: stretch;
+        border-radius: 62.4375rem 62.4375rem 0 0;
+        border: 1px solid #1e42f7;
+        background: #fff;
+        cursor: pointer;
+      }
+
+      .content {
+        display: flex;
+        padding: 0.625rem;
+        min-height: 20rem;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 0.625rem;
+        flex: 1 0 0;
+        align-self: stretch;
+      }
+
+      .foot {
+        height: 2.1875rem;
+        align-self: stretch;
+        border: 1px solid #1e42f7;
+        background: var(--white);
+      }
+
+      /* footer */
+      footer {
+        display: flex;
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        grid-row: 3 / span 1;
+        grid-column: 1 / span 8;
+      }
+
+      .footer__list {
+        display: grid;
+        width: 100%;
+        row-gap: 1.875rem;
+        grid-template-rows: repeat(1, minmax(0, 1fr));
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-row: 3 / span 1;
+        grid-column: 1 / span 8;
+        list-style: none;
+        padding-inline-start: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="marquee">
+        <ul>
+          <li>Siete benvenuti</li>
+          <li>Siete benvenuti</li>
+          <li>Siete benvenuti</li>
+          <li>Siete benvenuti</li>
+          <li>Siete benvenuti</li>
+          <li>Siete benvenuti</li>
+        </ul>
+
+        <ul aria-hidden="true">
+          <li>Siete benvenuti</li>
+          <li>Siete benvenuti</li>
+          <li>Siete benvenuti</li>
+          <li>Siete benvenuti</li>
+          <li>Siete benvenuti</li>
+          <li>Siete benvenuti</li>
+        </ul>
+      </div>
+      <div class="invite">
+        <div class="text">
+          <h2>Benvenuti</h2>
+          <h3>Siete invitati al pranzo di Natale 2026</h3>
+        </div>
+        <img src="assets/santa_dance.gif" alt="dancing santa" />
+      </div>
+    </header>
+    <main>
+      <!-- 01 -->
+      <div class="frame">
+        <div class="door">
+          <div class="content" aria-hidden="true">
+            <div class="inside">
+              <center>
+                <h3>Alle 13:00 del 13</h3>
+                <a
+                  href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Pranzo%20Natale%202026&dates=20261213T130000/20261213T140000&location=Via%20Gioacchino%20Rossini%2010%2C%20Varese&ctz=Europe/Rome"
+                  target="_blank"
+                  >Aggiungi a calendario</a
+                >
+              </center>
+            </div>
+          </div>
+          <div class="foot"></div>
+        </div>
+      </div>
+      <!-- 02 -->
+      <div class="frame">
+        <div class="door">
+          <div class="content" aria-hidden="true">
+            <div class="inside">
+              <center>
+                <img src="assets/rotating_Santa.gif" alt="rotating santa" />
+              </center>
+            </div>
+          </div>
+          <div class="foot"></div>
+        </div>
+      </div>
+      <!-- 03 -->
+      <div class="frame">
+        <div class="door">
+          <div class="content" aria-hidden="true">
+            <div class="inside">
+              <center>
+                <h3>Nella mia casa nuova! Vedi una fotina &rarr;</h3>
+              </center>
+            </div>
+          </div>
+          <div class="foot"></div>
+        </div>
+      </div>
+      <!-- 04 -->
+      <div class="frame">
+        <div class="door">
+          <div class="content" aria-hidden="true">
+            <div class="inside">
+              <center>
+                <img src="" alt="una fotina del salotto" />
+                <h3>"La Rossa" o "Rossina" da definire</h3>
+              </center>
+            </div>
+          </div>
+          <div class="foot"></div>
+        </div>
+      </div>
+      <!-- 05 -->
+      <div class="frame">
+        <div class="door">
+          <div class="content" aria-hidden="true">
+            <div class="inside">
+              <center>
+                <h3>Ok, parliamo del menu</h3>
+              </center>
+            </div>
+          </div>
+          <div class="foot"></div>
+        </div>
+      </div>
+      <!-- 06 -->
+      <div class="frame">
+        <div class="door">
+          <div class="content" aria-hidden="true">
+            <div class="inside">
+              <center>
+                <h3>Crostini, hummus e paté</h3>
+                +
+                <h3>Baccalà (Stoccafisso?) alla vicentina</h3>
+              </center>
+            </div>
+          </div>
+          <div class="foot"></div>
+        </div>
+      </div>
+      <!-- 07 -->
+      <div class="frame">
+        <div class="door">
+          <div class="content" aria-hidden="true">
+            <div class="inside">
+              <center>
+                <img src="assets/fire.gif" alt="il bel caminetto che ci sarà" />
+              </center>
+            </div>
+          </div>
+          <div class="foot"></div>
+        </div>
+      </div>
+      <!-- 08 -->
+      <div class="frame">
+        <div class="door">
+          <div class="content" aria-hidden="true">
+            <div class="inside">
+              <center>
+                <h3>Un primo di pesce (si accettano idee)</h3>
+                +
+                <h3>Un primo vegano (stesso formato)</h3>
+              </center>
+            </div>
+          </div>
+          <div class="foot"></div>
+        </div>
+      </div>
+      <!-- 09 -->
+      <div class="frame">
+        <div class="door">
+          <div class="content" aria-hidden="true">
+            <div class="inside">
+              <center>
+                <img
+                  src="assets/creepy_santa.gif"
+                  alt="le grosse risate che ci faremo" />
+              </center>
+            </div>
+          </div>
+          <div class="foot"></div>
+        </div>
+      </div>
+      <!-- 10 -->
+      <div class="frame">
+        <div class="door">
+          <div class="content" aria-hidden="true">
+            <div class="inside">
+              <center>
+                <h3>Torta salata scarola & uvetta</h3>
+                +
+                <h3>Carciofini alla romana</h3>
+              </center>
+            </div>
+          </div>
+          <div class="foot"></div>
+        </div>
+      </div>
+      <!-- 11 -->
+      <div class="frame">
+        <div class="door">
+          <div class="content" aria-hidden="true">
+            <div class="inside">
+              <center>
+                <h3>Dolci e dolcetti</h3>
+                <h3>Cioccolato svizzero</h3>
+                <h3>Vini e birra</h3>
+                <h3>Amaro & Brandy</h3>
+              </center>
+            </div>
+          </div>
+          <div class="foot"></div>
+        </div>
+      </div>
+      <!-- 12 -->
+      <div class="frame">
+        <div class="door">
+          <div class="content" aria-hidden="true">
+            <div class="inside">
+              <center>
+                <h3>E per divertirci...</h3>
+                <h1>Tombolona</h1>
+                <h3>0.5€ a scheda</h3>
+                <h3>
+                  Chi vince, montepremi <br />
+                  &rarr;
+                </h3>
+              </center>
+            </div>
+          </div>
+          <div class="foot"></div>
+        </div>
+      </div>
+      <!-- 13 -->
+      <div class="frame">
+        <div class="door">
+          <div class="content" aria-hidden="true">
+            <div class="inside">
+              <center>
+                <img
+                  src="assets/sexy_santa.gif"
+                  alt="il bel caminetto che ci sarà" />
+              </center>
+            </div>
+          </div>
+          <div class="foot"></div>
+        </div>
+      </div>
+    </main>
+    <footer>
+      <div class="marquee">
+        <ul>
+          <li>Siete benvenuti</li>
+          <li>Siete benvenuti</li>
+          <li>Siete benvenuti</li>
+          <li>Siete benvenuti</li>
+          <li>Siete benvenuti</li>
+          <li>Siete benvenuti</li>
+        </ul>
+        <ul aria-hidden="true">
+          <li>Siete benvenuti</li>
+          <li>Siete benvenuti</li>
+          <li>Siete benvenuti</li>
+          <li>Siete benvenuti</li>
+          <li>Siete benvenuti</li>
+          <li>Siete benvenuti</li>
+        </ul>
+      </div>
+      <ul class="footer__list">
+        <li>
+          <a
+            href="https://www.google.com/maps/dir//Via+Gioacchino+Rossini,+10,+Varese+VA,+Italia/data=!4m9!4m8!1m0!1m5!1m1!19sChIJ8VM0lSd-hkcRoOI7_e3jjBU!2m2!1d8.8282413!2d45.8189127!3e0?entry=gemini&utm_source=gemini&utm_campaign=gem-default"
+            target="_blank"
+            >Via Gioacchino Rossini 10, Varese</a
+          >
+        </li>
+        <li>Powered by the Xmas spirit</li>
+        <li>Cercando delle piantine per abbellire</li>
+        <li>
+          <a
+            href="https://docs.google.com/spreadsheets/d/15_i1RIUqRo9USf1ChDunv8adp_mio8Supp2YynJuWJI/edit?usp=sharing"
+            target="_blank"
+            >Contribuisci alla cena!</a
+          >
+        </li>
+      </ul>
+    </footer>
+    <script>
+      //select all doors and assign the state "closed"
+      //when the door are "closed" the div "inside" got a <h1> element with increasing numbers
+      //the content that is inside instead is hidden
+      //when I click on them they get instead "open"
+      //when open they display, the h1 is eliminated and the hidden content is displayed
+      window.addEventListener("load", (event) => {
+        new cursoreffects.snowflakeCursor();
+      });
+
+      const items = document.getElementsByClassName("inside");
+
+      let originalContent = [];
+      let counter = 1;
+
+      [].slice.call(items).forEach(function (item) {
+        const content = item.innerHTML;
+        const adventNumber = document.createElement("h1");
+        adventNumber.textContent = `${counter}`;
+        item.replaceChildren(adventNumber);
+        counter++;
+
+        originalContent.push(content);
+      });
+
+      [].slice.call(items).forEach((item, index) => {
+        item.addEventListener("click", (e) => {
+          if (item && originalContent[index] !== undefined) {
+            const oldContent = originalContent[index];
+            item.innerHTML = oldContent;
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
